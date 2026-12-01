@@ -1,3 +1,4 @@
+
 .header {
     width: 100%;
     height: var(--alto-header);
@@ -54,6 +55,7 @@
 }
 
 .header__brand-country {
+    display: block;
     font-size: 10px;
     letter-spacing: 2px;
     color: var(--color-texto-secundario);
@@ -62,7 +64,13 @@
 .header__nav {
     display: none;
     align-items: center;
+}
+
+.header__list {
+    display: flex;
+    align-items: center;
     gap: 32px;
+    list-style: none;
 }
 
 .header__link {
@@ -128,7 +136,6 @@
 @media (min-width: 769px) {
     .header__nav {
         display: flex;
-        gap: 24px;
     }
 
     .header__menu {
@@ -145,7 +152,7 @@
 }
 
 @media (min-width: 1200px) {
-    .header__nav {
+    .header__list {
         gap: 32px;
     }
 

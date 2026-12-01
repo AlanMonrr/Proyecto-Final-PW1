@@ -1,0 +1,701 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-principal, Arial, sans-serif);
+}
+
+body {
+    background-color: var(--color-fondo, #f4f6f9);
+    color: var(--color-texto, #263445);
+}
+
+.main {
+    width: 100%;
+    min-height: calc(100vh - var(--alto-header, 76px));
+    background-color: var(--color-fondo, #f4f6f9);
+}
+
+.main__workspace {
+    display: grid;
+    grid-template-columns: minmax(310px, 365px) minmax(0, 1fr);
+    width: 100%;
+    min-height: calc(100vh - var(--alto-header, 76px));
+}
+
+.main__sidebar {
+    min-width: 0;
+    padding: 22px;
+    background-color: var(--color-superficie, #ffffff);
+    border-right: 1px solid var(--color-borde, #e1e6ed);
+    overflow-y: auto;
+    max-height: calc(100vh - var(--alto-header, 76px));
+}
+
+.main__search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 43px 43px;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.main__search-label {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-texto, #263445);
+}
+
+.main__search-input {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid var(--color-borde, #dce2e9);
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    background-color: #ffffff;
+}
+
+.main__search-input:focus,
+.main__report-select:focus,
+.main__report-textarea:focus {
+    border-color: var(--color-primario, #3986c9);
+}
+
+.main__search-button,
+.main__search-location {
+    height: 43px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--color-primario, #3986c9);
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.main__search-button:hover,
+.main__search-location:hover {
+    filter: brightness(0.92);
+}
+
+.main__empty {
+    padding: 28px 18px;
+    text-align: center;
+    border: 1px dashed var(--color-borde, #dce2e9);
+    border-radius: 12px;
+    background-color: #f8fafc;
+}
+
+.main__empty-icon {
+    margin-bottom: 12px;
+    color: var(--color-primario, #3986c9);
+    font-size: 38px;
+}
+
+.main__empty-title {
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.main__empty-description {
+    color: var(--color-texto-secundario, #718096);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.main__location {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-borde, #e1e6ed);
+}
+
+.main__location-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.main__location-title {
+    margin-bottom: 7px;
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.main__location-description {
+    color: var(--color-texto-secundario, #718096);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.main__location-coordinates {
+    margin: 15px 0;
+    color: var(--color-texto-secundario, #718096);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.main__location-report-button {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--color-primario, #3986c9);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.main__report-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 17px;
+    border: 1px solid var(--color-borde, #e1e6ed);
+    border-radius: 12px;
+    background-color: #f8fafc;
+}
+
+.main__report-form[hidden] {
+    display: none;
+}
+
+.main__report-form-title {
+    font-size: 16px;
+}
+
+.main__report-label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.main__report-select,
+.main__report-textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-borde, #dce2e9);
+    border-radius: 7px;
+    outline: none;
+    background-color: #ffffff;
+    font-size: 13px;
+}
+
+.main__report-textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.main__report-notice {
+    color: var(--color-texto-secundario, #718096);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.main__report-form-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.main__report-submit,
+.main__report-cancel {
+    flex: 1;
+    padding: 10px 7px;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.main__report-submit {
+    background-color: var(--color-primario, #3986c9);
+    color: white;
+}
+
+.main__report-cancel {
+    background-color: #e8edf2;
+    color: var(--color-texto, #263445);
+}
+
+.main__reports {
+    margin-top: 23px;
+}
+
+.main__reports-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.main__reports-title {
+    font-size: 16px;
+}
+
+.main__reports-count {
+    color: var(--color-texto-secundario, #718096);
+    font-size: 12px;
+}
+
+.main__reports-empty {
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #f5f7fa;
+    color: var(--color-texto-secundario, #718096);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.main__reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+}
+
+.main__report {
+    padding: 13px;
+    border: 1px solid var(--color-borde, #e1e6ed);
+    border-radius: 9px;
+    background-color: #ffffff;
+}
+
+.main__report-title {
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.main__report-description {
+    color: var(--color-texto-secundario, #718096);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.main__report-date {
+    display: block;
+    margin-top: 8px;
+    color: #8995a3;
+    font-size: 10px;
+}
+
+.main__map-section {
+    position: relative;
+    min-width: 0;
+    height: calc(100vh - var(--alto-header, 76px));
+    min-height: 600px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.main__map-container {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    margin: 0;
+}
+
+.main__map-canvas {
+    width: 100%;
+    height: 100%;
+    min-height: 600px;
+    background-color: #e9edf1;
+}
+
+.main__filters {
+    position: absolute;
+    z-index: 600;
+    top: 17px;
+    left: 17px;
+    right: 17px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.main__filter {
+    padding: 10px 13px;
+    border: 1px solid #e1e6ed;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #39485a;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(30, 45, 60, 0.12);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: 0.2s ease;
+}
+
+.main__filter:hover {
+    border-color: var(--color-primario, #3986c9);
+    color: var(--color-primario, #3986c9);
+}
+
+.main__filter--active {
+    background-color: var(--color-primario, #3986c9);
+    border-color: var(--color-primario, #3986c9);
+    color: #ffffff;
+}
+
+.main__map-status {
+    position: absolute;
+    z-index: 600;
+    left: 17px;
+    bottom: 38px;
+    max-width: min(370px, calc(100% - 34px));
+    padding: 10px 14px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #39485a;
+    font-size: 12px;
+    line-height: 1.5;
+    box-shadow: 0 2px 10px rgba(30, 45, 60, 0.14);
+}
+
+.main__map-caption {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    z-index: 500;
+    padding: 3px 6px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #536273;
+    font-size: 9px;
+}
+
+.main__tourism {
+    padding: 32px;
+    background-color: var(--color-superficie, #ffffff);
+    border-top: 1px solid var(--color-borde, #e1e6ed);
+}
+
+.main__tourism-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.main__tourism-title {
+    margin-bottom: 7px;
+    font-size: 21px;
+}
+
+.main__tourism-description,
+.main__tourism-status {
+    color: var(--color-texto-secundario, #718096);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.main__tourism-button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--color-primario, #3986c9);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.main__tourism-status {
+    margin-top: 18px;
+}
+
+.main__tourism-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+    list-style: none;
+}
+
+.main__tourism-item {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--color-borde, #e1e6ed);
+    border-radius: 9px;
+    background-color: #ffffff;
+    color: var(--color-texto, #263445);
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.main__tourism-item:hover {
+    border-color: var(--color-primario, #3986c9);
+    transform: translateY(-2px);
+}
+
+.main__tourism-item-title {
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.main__tourism-item-description {
+    color: var(--color-texto-secundario, #718096);
+    font-size: 11px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 950px) {
+    .main__workspace {
+        grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);
+    }
+
+    .main__sidebar {
+        padding: 17px;
+    }
+
+    .main__filter {
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main__workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .main__sidebar {
+        max-height: none;
+        overflow: visible;
+        border-right: none;
+        border-bottom: 1px solid var(--color-borde, #e1e6ed);
+    }
+
+    .main__map-section {
+        height: 65vh;
+        min-height: 480px;
+    }
+
+    .main__map-canvas {
+        min-height: 480px;
+    }
+
+    .main__filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .main__filter {
+        flex: 0 0 auto;
+    }
+
+    .main__tourism {
+        padding: 25px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main__sidebar {
+        padding: 17px 14px;
+    }
+
+    .main__map-section {
+        height: 60vh;
+        min-height: 420px;
+    }
+
+    .main__map-canvas {
+        min-height: 420px;
+    }
+
+    .main__filters {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+    }
+
+    .main__map-status {
+        left: 10px;
+        bottom: 35px;
+    }
+
+    .main__tourism-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main__tourism-button {
+        width: 100%;
+    }
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+.main__sidebar,
+.main__report-form,
+.main__location,
+.main__reports,
+.main__empty,
+.main__map-status,
+.main__tourism-item {
+    transition:
+        opacity 0.25s ease,
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.main__search-input,
+.main__report-select,
+.main__report-textarea {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.main__search-input:focus,
+.main__report-select:focus,
+.main__report-textarea:focus {
+    box-shadow: 0 0 0 3px rgba(57, 134, 201, 0.12);
+}
+
+.main__search-button,
+.main__search-location,
+.main__location-report-button,
+.main__report-submit,
+.main__report-cancel,
+.main__tourism-button {
+    transition:
+        filter 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.main__search-button:hover,
+.main__search-location:hover,
+.main__location-report-button:hover,
+.main__report-submit:hover,
+.main__tourism-button:hover {
+    filter: brightness(0.94);
+    box-shadow: 0 3px 9px rgba(30, 45, 60, 0.12);
+}
+
+.main__search-button:active,
+.main__search-location:active,
+.main__location-report-button:active,
+.main__report-submit:active,
+.main__report-cancel:active,
+.main__tourism-button:active {
+    transform: scale(0.97);
+}
+
+.main__filter {
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.main__filter:active {
+    transform: scale(0.96);
+}
+
+.main__filter--active {
+    box-shadow: 0 3px 9px rgba(30, 45, 60, 0.16);
+}
+
+.main__report,
+.main__tourism-item {
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.main__report:hover {
+    border-color: var(--color-primario, #3986c9);
+    box-shadow: 0 3px 10px rgba(30, 45, 60, 0.07);
+}
+
+.main__tourism-item:hover {
+    box-shadow: 0 4px 12px rgba(30, 45, 60, 0.09);
+}
+
+.main__report-form {
+    transform-origin: top center;
+}
+
+.main__animation-enter {
+    animation: aparicion-suave 0.3s ease both;
+}
+
+.main__report,
+.main__tourism-list > li {
+    animation: aparicion-suave 0.3s ease both;
+}
+
+.leaflet-marker-icon.main__marker-selected {
+    animation: marcador-aparece 0.3s ease both;
+}
+
+.leaflet-overlay-pane path.leaflet-interactive {
+    transition:
+        fill-opacity 0.2s ease,
+        stroke-width 0.2s ease;
+}
+
+.leaflet-overlay-pane path.leaflet-interactive:hover {
+    fill-opacity: 1;
+    stroke-width: 3;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    transition: box-shadow 0.2s ease;
+}
+
+@keyframes aparicion-suave {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes marcador-aparece {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+    

@@ -1,0 +1,403 @@
+/* ---------- Anclas con la cabecera fija ---------- */
+
+.main__workspace,
+.main__map-section {
+    scroll-margin-top: var(--alto-header, 72px);
+}
+
+/* ---------- Cabecera: ciudad, insignias y menú desplegable ---------- */
+
+.header__places {
+    position: relative;
+}
+
+.header__location:hover,
+.header__location[aria-expanded="true"] {
+    color: var(--color-primario);
+}
+
+.header__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.header__badge {
+    display: inline-block;
+    min-width: 18px;
+    padding: 1px 6px;
+    border-radius: var(--radio-redondo, 50px);
+    background-color: var(--color-primario);
+    color: var(--color-superficie);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.header__dropdown,
+.header__mobile {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    box-shadow: 0 12px 28px rgba(38, 59, 53, 0.14);
+}
+
+.header__dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 700;
+    min-width: 230px;
+    padding: 8px;
+    border-radius: var(--radio-borde, 12px);
+}
+
+.header__dropdown-title,
+.header__mobile-title {
+    margin: 6px 12px;
+    color: var(--color-texto-secundario);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.header__dropdown-list,
+.header__mobile-list,
+.header__mobile-cities {
+    list-style: none;
+}
+
+.header__dropdown-item,
+.header__mobile-link,
+.header__mobile-city {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-texto);
+    font-size: 14px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transicion, all 0.25s ease);
+}
+
+.header__dropdown-item:hover,
+.header__mobile-link:hover,
+.header__mobile-city:hover {
+    background-color: var(--color-hover);
+}
+
+.header__dropdown-item[aria-current="true"],
+.header__mobile-city[aria-current="true"] {
+    background-color: var(--color-verde-claro);
+    color: var(--color-primario);
+    font-weight: 600;
+}
+
+/* ---------- Menú hamburguesa ---------- */
+
+.header__mobile {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 700;
+    max-height: calc(100vh - var(--alto-header, 64px));
+    padding: 10px var(--padding-base, 12px) 18px;
+    overflow-y: auto;
+    border-width: 0 0 1px;
+}
+
+.header__mobile-link {
+    padding: 13px 12px;
+    font-size: 15px;
+}
+
+.header__mobile-cities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.header__mobile-city {
+    border: 1px solid var(--color-borde);
+}
+
+@media (min-width: 769px) {
+    .header__mobile {
+        display: none !important;
+    }
+}
+
+/* ---------- Panel del lugar: guardar ---------- */
+
+.main__location-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.main__location-report-button,
+.main__location-save-button {
+    flex: 1 1 0;
+    width: auto;
+}
+
+.main__location-save-button {
+    padding: 11px;
+    border: 1px solid var(--color-primario, #3986c9);
+    border-radius: 8px;
+    background-color: var(--color-superficie, #ffffff);
+    color: var(--color-primario, #3986c9);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.main__location-save-button:hover {
+    background-color: var(--color-hover, #edf4ef);
+}
+
+.main__location-save-button:active {
+    transform: scale(0.97);
+}
+
+.main__location-save-button[aria-pressed="true"] {
+    background-color: var(--color-primario, #3986c9);
+    color: #ffffff;
+}
+
+.main__report-delete {
+    margin-top: 8px;
+    padding: 5px 10px;
+    border: 1px solid var(--color-borde, #e1e6ed);
+    border-radius: 6px;
+    background: transparent;
+    color: #b94444;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.main__report-delete:hover {
+    background-color: #fbeeee;
+}
+
+/* ---------- Diálogos ---------- */
+
+.dialog {
+    width: min(520px, calc(100% - 32px));
+    max-height: calc(100vh - 48px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde, 12px);
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    box-shadow: 0 20px 50px rgba(38, 59, 53, 0.25);
+    overflow: hidden;
+}
+
+.dialog[open] {
+    display: flex;
+    flex-direction: column;
+    animation: aparicion-suave 0.25s ease both;
+}
+
+.dialog::backdrop {
+    background-color: rgba(38, 59, 53, 0.45);
+}
+
+.dialog__content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: calc(100vh - 48px);
+}
+
+.dialog__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.dialog__title {
+    font-size: 19px;
+}
+
+.dialog__close {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-texto-secundario);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.dialog__close:hover {
+    background-color: var(--color-hover);
+    color: var(--color-texto);
+}
+
+.dialog__body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.dialog__text,
+.dialog__note {
+    color: var(--color-texto-secundario);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.dialog__note {
+    font-size: 12px;
+}
+
+.dialog__subtitle {
+    font-size: 15px;
+}
+
+.dialog__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.dialog__categories {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 14px;
+    font-size: 13px;
+}
+
+.dialog__categories dt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.dialog__categories dt::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--punto, var(--color-primario));
+}
+
+.dialog__categories dd {
+    color: var(--color-texto-secundario);
+}
+
+.dialog__action {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--color-primario);
+    color: var(--color-superficie);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+.dialog__action:hover {
+    filter: brightness(0.94);
+}
+
+.dialog__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+}
+
+.dialog__item {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.dialog__item-go {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.dialog__item-go:hover {
+    background-color: var(--color-hover);
+}
+
+.dialog__item-title,
+.dialog__item-text {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.dialog__item-title {
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.dialog__item-text {
+    color: var(--color-texto-secundario);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.dialog__item-delete {
+    padding: 0 14px;
+    border: none;
+    border-left: 1px solid var(--color-borde);
+    background: transparent;
+    color: #b94444;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.dialog__item-delete:hover {
+    background-color: #fbeeee;
+}
+
+@media (max-width: 480px) {
+    .dialog__header,
+    .dialog__body {
+        padding: 16px;
+    }
+
+    .dialog__categories {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .dialog__categories dd {
+        margin-bottom: 8px;
+        padding-left: 18px;
+    }
+}

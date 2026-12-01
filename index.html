@@ -1,63 +1,437 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Trama Bolivia</title>
-
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/header.css">
-</head>
-
-<body>
-
+    <link rel="stylesheet" href="css/principal.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+  </head>
+  <body>
     <header class="header">
-        <div class="header__container">
+      <section class="header__container">
+        <h1 class="header__brand">
+          <a href="#" class="header__logo" aria-label="Trama Bolivia, inicio">
+            <b class="header__logo-icon" aria-hidden="true">T</b>
+            <strong class="header__brand-name">
+              trama
+              <small class="header__brand-country">BOLIVIA</small>
+            </strong>
+          </a>
+        </h1>
+        <nav class="header__nav" aria-label="Navegación principal">
+          <ul class="header__list">
+            <li>
+              <a href="#explorar" class="header__link header__link--active" data-accion="explorar">Explorar</a>
+            </li>
+            <li>
+              <a href="#guardados" class="header__link" data-accion="guardados">
+                Guardados
+                <small class="header__badge" data-saved-count hidden>0</small>
+              </a>
+            </li>
+            <li>
+              <a href="#como-aportar" class="header__link" data-accion="aportar">Cómo aportar</a>
+            </li>
+          </ul>
+        </nav>
+        <section class="header__actions" aria-label="Acciones principales">
+          <section class="header__places">
+            <button
+              type="button"
+              class="header__location"
+              id="city-button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="city-menu"
+            >
+              <b aria-hidden="true">⌖</b>
+              <span id="city-label">La Paz, Bolivia</span>
+              <b aria-hidden="true">⌄</b>
+            </button>
+            <nav class="header__dropdown" id="city-menu" aria-label="Ciudades de Bolivia" hidden>
+              <h2 class="header__dropdown-title">Ir a una ciudad</h2>
+              <ul class="header__dropdown-list" id="city-list"></ul>
+            </nav>
+          </section>
+          <button type="button" class="header__button" id="report-button">
+            <b aria-hidden="true">+</b>
+            Reportar
+          </button>
+          <button
+            type="button"
+            class="header__menu"
+            id="menu-button"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            ☰
+          </button>
+        </section>
+      </section>
 
-            <div class="header__brand">
-                <a href="#" class="header__logo" aria-label="Trama Bolivia, inicio">
-                    <span class="header__logo-icon">T</span>
-                    <span class="header__brand-name">
-                        trama
-                        <small class="header__brand-country">BOLIVIA</small>
-                    </span>
-                </a>
-            </div>
+      <nav class="header__mobile" id="mobile-menu" aria-label="Menú móvil" hidden>
+        <ul class="header__mobile-list">
+          <li>
+            <a href="#explorar" class="header__mobile-link" data-accion="explorar">
+              <span>⌕ Explorar el mapa</span>
+            </a>
+          </li>
+          <li>
+            <a href="#guardados" class="header__mobile-link" data-accion="guardados">
+              <span>☆ Guardados</span>
+              <small class="header__badge" data-saved-count hidden>0</small>
+            </a>
+          </li>
+          <li>
+            <a href="#como-aportar" class="header__mobile-link" data-accion="aportar">
+              <span>? Cómo aportar</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="header__mobile-link" data-accion="mi-ubicacion">
+              <span>➤ Usar mi ubicación</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="header__mobile-link" data-accion="reportar">
+              <span>+ Añadir un reporte</span>
+            </button>
+          </li>
+        </ul>
+        <h2 class="header__mobile-title">Cambiar de ciudad</h2>
+        <ul class="header__mobile-cities" id="mobile-city-list"></ul>
+      </nav>
+</header>
 
-            <nav class="header__nav" aria-label="Navegación principal">
-                <a href="#" class="header__link header__link--active">Explorar</a>
-                <a href="#" class="header__link">Guardados</a>
-                <a href="#" class="header__link">Cómo aportar</a>
+
+<main class="main">
+
+    <section class="main__workspace" id="explorar">
+
+        <aside class="main__sidebar" aria-label="Información de ubicación">
+
+            <form class="main__search" id="search-form" role="search">
+                <label for="search-location" class="main__search-label">
+                    Buscar ubicación
+                </label>
+
+                <input
+                    type="search"
+                    id="search-location"
+                    class="main__search-input"
+                    placeholder="Buscar lugares o direcciones"
+                    required
+                >
+
+                <button type="submit" class="main__search-button" aria-label="Buscar">
+                    ⌕
+                </button>
+
+                <button
+                    type="button"
+                    class="main__search-location"
+                    id="location-button"
+                    aria-label="Usar mi ubicación"
+                >
+                    ➤
+                </button>
+            </form>
+
+            <section class="main__empty" id="empty-state">
+                <p class="main__empty-icon">⌖</p>
+                <h2 class="main__empty-title">Explora Bolivia</h2>
+                <p class="main__empty-description">
+                    Busca un lugar o selecciona cualquier punto del mapa
+                    para conocer su ubicación y consultar los aportes de la comunidad.
+                </p>
+            </section>
+
+            <section class="main__location" id="location-panel" hidden>
+                <header class="main__location-header">
+                    <section class="main__location-heading">
+                        <h2 class="main__location-title" id="selected-title">
+                            Punto seleccionado
+                        </h2>
+                        <p class="main__location-description" id="selected-address">
+                            Consulta la información de esta ubicación.
+                        </p>
+                    </section>
+                </header>
+
+                <p class="main__location-coordinates" id="selected-coordinates">
+                    Coordenadas:
+                </p>
+
+                <section class="main__location-actions">
+                    <button
+                        type="button"
+                        class="main__location-report-button"
+                        id="report-at-location"
+                    >
+                        + Añadir un reporte
+                    </button>
+
+                    <button
+                        type="button"
+                        class="main__location-save-button"
+                        id="save-location"
+                        aria-pressed="false"
+                    >
+                        ☆ Guardar
+                    </button>
+                </section>
+            </section>
+
+            <section class="main__report-form-section">
+                <form class="main__report-form" id="community-form" hidden>
+
+                    <h3 class="main__report-form-title">Nuevo reporte</h3>
+
+                    <label for="report-type" class="main__report-label">
+                        Tipo de reporte
+                    </label>
+
+                    <select id="report-type" class="main__report-select" required>
+                        <option value="bloqueos">Bloqueo</option>
+                        <option value="concurrencia">Concurrencia</option>
+                        <option value="peligro">Precaución</option>
+                        <option value="historia">Historia</option>
+                        <option value="leyendas">Leyenda</option>
+                        <option value="sugerencias">Sugerencia</option>
+                    </select>
+
+                    <label for="report-description" class="main__report-label">
+                        Descripción
+                    </label>
+
+                    <textarea
+                        id="report-description"
+                        class="main__report-textarea"
+                        placeholder="Describe lo que sucede en esta ubicación..."
+                        maxlength="240"
+                        required
+                    ></textarea>
+
+                    <p class="main__report-notice">
+                        Este aporte se guardará solamente en este navegador.
+                    </p>
+
+                    <section class="main__report-form-actions">
+                        <button type="submit" class="main__report-submit">
+                            Publicar reporte
+                        </button>
+
+                        <button
+                            type="button"
+                            class="main__report-cancel"
+                            id="cancel-report"
+                        >
+                            Cancelar
+                        </button>
+                    </section>
+
+                </form>
+            </section>
+
+            <section class="main__reports" id="reports-panel" hidden>
+                <header class="main__reports-header">
+                    <h2 class="main__reports-title">Aportes en esta zona</h2>
+                    <p class="main__reports-count" id="reports-count">0</p>
+                </header>
+
+                <p class="main__reports-empty" id="reports-empty">
+                    Todavía no hay reportes cerca de este punto.
+                </p>
+
+                <ul class="main__reports-list" id="reports-list"></ul>
+            </section>
+
+        </aside>
+
+        <section class="main__map-section" aria-label="Mapa interactivo">
+
+            <nav class="main__filters" aria-label="Filtros del mapa">
+
+                <button type="button" class="main__filter main__filter--block"
+                    data-filter="bloqueos" aria-pressed="false">
+                    ⊘ Bloqueos
+                </button>
+
+                <button type="button" class="main__filter main__filter--crowd"
+                    data-filter="concurrencia" aria-pressed="false">
+                    ♧ Concurrencia
+                </button>
+
+                <button type="button" class="main__filter main__filter--danger"
+                    data-filter="peligro" aria-pressed="false">
+                    ⚠ Peligro
+                </button>
+
+                <button type="button" class="main__filter main__filter--history"
+                    data-filter="historia" aria-pressed="false">
+                    ♜ Historia
+                </button>
+
+                <button type="button" class="main__filter main__filter--legend"
+                    data-filter="leyendas" aria-pressed="false">
+                    ✧ Leyendas
+                </button>
+
+                <button type="button" class="main__filter main__filter--suggestion"
+                    data-filter="sugerencias" aria-pressed="false">
+                    ▱ Sugerencias
+                </button>
+
             </nav>
 
-            <div class="header__actions">
+            <p class="main__map-status" id="map-status" aria-live="polite">
+                Mapa listo para explorar Bolivia.
+            </p>
 
-                <button type="button" class="header__location">
-                    <span aria-hidden="true">⌖</span>
-                    La Paz, Bolivia
-                    <span aria-hidden="true">⌄</span>
-                </button>
+            <figure class="main__map-container">
+                <section
+                    id="mapa"
+                    class="main__map-canvas"
+                    aria-label="Mapa geográfico interactivo"
+                ></section>
 
-                <button type="button" class="header__button">
-                    <span aria-hidden="true">+</span>
-                    Reportar
-                </button>
+                <figcaption class="main__map-caption">
+                    Mapa colaborativo de Bolivia. © OpenStreetMap contributors.
+                </figcaption>
+            </figure>
 
-                <button type="button" class="header__menu" aria-label="Abrir menú">
-                    ☰
-                </button>
+        </section>
 
-            </div>
+    </section>
 
-        </div>
-    </header>
+    <section class="main__tourism" aria-labelledby="tourism-title">
 
-    <main class="main">
-        
-    </main>
+        <header class="main__tourism-header">
+            <section class="main__tourism-heading">
+                <h2 class="main__tourism-title" id="tourism-title">
+                    Descubre lugares turísticos
+                </h2>
 
-</body>
+                <p class="main__tourism-description">
+                    Consulta atractivos cercanos a la ubicación seleccionada.
+                </p>
+            </section>
+
+            <button type="button" class="main__tourism-button" id="load-tourism">
+                Buscar atractivos
+            </button>
+        </header>
+
+        <p class="main__tourism-status" id="tourism-status" aria-live="polite">
+            Selecciona una ubicación para buscar atractivos cercanos.
+        </p>
+
+        <ul class="main__tourism-list" id="tourism-list"></ul>
+
+    </section>
+
+</main>
+
+
+    <footer class="footer">
+      <section class="footer__container">
+        <section class="footer__brand">
+          <a href="#" class="footer__logo">
+            <b class="footer__logo-icon">T</b>
+            <strong class="footer__brand-name">
+              trama
+              <small class="footer__brand-country">BOLIVIA</small>
+            </strong>
+          </a>
+          <p class="footer__description">
+            Explora Bolivia desde la mirada de su gente.
+          </p>
+        </section>
+        <nav class="footer__nav" aria-label="Navegación del pie de página">
+          <ul class="footer__list">
+            <li>
+              <a href="#explorar" class="footer__link" data-accion="explorar">Explorar</a>
+            </li>
+            <li>
+              <a href="#guardados" class="footer__link" data-accion="guardados">Guardados</a>
+            </li>
+            <li>
+              <a href="#como-aportar" class="footer__link" data-accion="aportar">Cómo aportar</a>
+            </li>
+          </ul>
+        </nav>
+      </section>
+      <section class="footer__bottom">
+        <p class="footer__copyright">
+          © 2026 Trama Bolivia. Todos los derechos reservados.
+        </p>
+      </section>
+    </footer>
+
+    <dialog class="dialog" id="saved-dialog" aria-labelledby="saved-title">
+      <article class="dialog__content">
+        <header class="dialog__header">
+          <h2 class="dialog__title" id="saved-title">Lugares guardados</h2>
+          <button type="button" class="dialog__close" data-cerrar aria-label="Cerrar">✕</button>
+        </header>
+        <section class="dialog__body">
+          <p class="dialog__text" id="saved-empty">
+            Aún no guardaste ningún lugar. Selecciona un punto en el mapa y
+            pulsa «Guardar».
+          </p>
+          <ul class="dialog__list" id="saved-list"></ul>
+        </section>
+      </article>
+    </dialog>
+
+    <dialog class="dialog" id="contribute-dialog" aria-labelledby="contribute-title">
+      <article class="dialog__content">
+        <header class="dialog__header">
+          <h2 class="dialog__title" id="contribute-title">Cómo aportar</h2>
+          <button type="button" class="dialog__close" data-cerrar aria-label="Cerrar">✕</button>
+        </header>
+        <section class="dialog__body">
+          <p class="dialog__text">
+            Trama se construye con la mirada de su gente. Comparte lo que
+            sabes de tu zona en cuatro pasos:
+          </p>
+          <ol class="dialog__steps">
+            <li>Busca un lugar o toca cualquier punto del mapa.</li>
+            <li>Pulsa <strong>+ Añadir un reporte</strong> en el panel lateral.</li>
+            <li>Elige el tipo de aporte y describe lo que sucede.</li>
+            <li>Publica: verás tu reporte en el mapa al activar su filtro.</li>
+          </ol>
+          <h3 class="dialog__subtitle">Tipos de aporte</h3>
+          <dl class="dialog__categories">
+            <dt style="--punto: #dc5454">Bloqueo</dt>
+            <dd>Calles o carreteras cortadas.</dd>
+            <dt style="--punto: #e5a438">Concurrencia</dt>
+            <dd>Zonas con mucha afluencia de gente.</dd>
+            <dt style="--punto: #d97736">Precaución</dt>
+            <dd>Riesgos o puntos que conviene evitar.</dd>
+            <dt style="--punto: #3986c9">Historia</dt>
+            <dd>Hechos históricos de un lugar.</dd>
+            <dt style="--punto: #9271c5">Leyenda</dt>
+            <dd>Relatos y tradiciones locales.</dd>
+            <dt style="--punto: #299b83">Sugerencia</dt>
+            <dd>Ideas para mejorar o recorrer una zona.</dd>
+          </dl>
+          <p class="dialog__note">
+            Por ahora los aportes se guardan solamente en este navegador.
+          </p>
+          <button type="button" class="dialog__action" data-cerrar data-accion="explorar">
+            Empezar a explorar
+          </button>
+        </section>
+      </article>
+    </dialog>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/main.js"></script>
+  </body>
 </html>
-

@@ -27,24 +27,6 @@
     --transicion: all 0.25s ease;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: var(--font-principal);
-}
-
-body {
-    background-color: var(--color-fondo);
-    color: var(--color-texto);
-}
-
-.main {
-    width: 100%;
-    min-height: calc(100vh - var(--alto-header));
-    background-color: var(--color-fondo);
-}
-
 @media (min-width: 481px) {
     :root {
         --alto-header: 68px;

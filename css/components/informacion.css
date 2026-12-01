@@ -1,0 +1,210 @@
+.main__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 22px;
+    background-color: var(--color-superficie, #ffffff);
+    border-right: 1px solid var(--color-borde, #e2e8f0);
+    overflow-y: auto;
+    max-height: calc(100vh - 80px);
+}
+
+.main__search {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+}
+
+.main__search-input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--color-borde, #dce3eb);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.main__search-input:focus {
+    border-color: var(--color-primario, #3986c9);
+    box-shadow: 0 0 0 3px rgba(57, 134, 201, 0.12);
+}
+
+.main__search-button,
+.main__search-location {
+    padding: 11px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.main__search-button:hover,
+.main__search-location:hover {
+    filter: brightness(0.94);
+}
+
+.main__search-button:active,
+.main__search-location:active {
+    transform: scale(0.96);
+}
+
+.main__empty,
+.main__location,
+.main__reports,
+.main__report-form {
+    padding: 18px;
+    border: 1px solid var(--color-borde, #e2e8f0);
+    border-radius: 12px;
+    background-color: var(--color-superficie, #ffffff);
+}
+
+.main__empty {
+    text-align: center;
+}
+
+.main__empty h2,
+.main__location h2,
+.main__reports h2,
+.main__report-form h2 {
+    margin-bottom: 10px;
+}
+
+.main__empty p {
+    line-height: 1.6;
+}
+
+.main__location {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.main__location p {
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.main__location-report-button {
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.main__location-report-button:hover {
+    filter: brightness(0.94);
+}
+
+.main__location-report-button:active {
+    transform: scale(0.97);
+}
+
+.main__report-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transform-origin: top;
+}
+
+.main__report-select,
+.main__report-textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--color-borde, #dce3eb);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.main__report-select:focus,
+.main__report-textarea:focus {
+    border-color: var(--color-primario, #3986c9);
+    box-shadow: 0 0 0 3px rgba(57, 134, 201, 0.12);
+}
+
+.main__report-textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.main__report-submit,
+.main__report-cancel {
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.main__report-submit:hover,
+.main__report-cancel:hover {
+    filter: brightness(0.94);
+}
+
+.main__report-submit:active,
+.main__report-cancel:active {
+    transform: scale(0.97);
+}
+
+.main__reports {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.main__reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.main__report {
+    padding: 13px;
+    border: 1px solid var(--color-borde, #e2e8f0);
+    border-radius: 9px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.main__report:hover {
+    border-color: var(--color-primario, #3986c9);
+    box-shadow: 0 3px 10px rgba(30, 45, 60, 0.07);
+}
+
+.main__report h3 {
+    margin-bottom: 7px;
+}
+
+.main__report p {
+    margin-bottom: 7px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.main__report small {
+    opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+    .main__sidebar {
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--color-borde, #e2e8f0);
+    }
+}
+
+@media (max-width: 480px) {
+    .main__sidebar {
+        padding: 15px;
+    }
+
+    .main__empty,
+    .main__location,
+    .main__reports,
+    .main__report-form {
+        padding: 14px;
+    }
+}

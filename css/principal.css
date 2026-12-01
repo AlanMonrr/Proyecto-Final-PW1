@@ -1,0 +1,12 @@
+@import url("paleta.css");
+
+@import url("main.css");
+
+@import url("header.css");
+
+@import url("components/informacion.css");
+@import url("components/mapa.css");
+@import url("components/turismo.css");
+@import url("components/menu.css");
+
+@import url("footer.css");
