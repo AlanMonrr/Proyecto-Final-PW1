@@ -57,6 +57,15 @@
               <ul class="header__dropdown-list" id="city-list"></ul>
             </nav>
           </section>
+          <button
+            type="button"
+            class="header__account"
+            id="account-button"
+            data-accion="cuenta"
+            aria-label="Ingresar o crear una cuenta"
+          >
+            Ingresar
+          </button>
           <button type="button" class="header__button" id="report-button">
             <b aria-hidden="true">+</b>
             Reportar
@@ -91,6 +100,11 @@
             <a href="#como-aportar" class="header__mobile-link" data-accion="aportar">
               <span>? Cómo aportar</span>
             </a>
+          </li>
+          <li>
+            <button type="button" class="header__mobile-link" data-accion="cuenta">
+              <span id="mobile-account-label">☺ Ingresar o crear cuenta</span>
+            </button>
           </li>
           <li>
             <button type="button" class="header__mobile-link" data-accion="mi-ubicacion">
@@ -427,6 +441,90 @@
           <button type="button" class="dialog__action" data-cerrar data-accion="explorar">
             Empezar a explorar
           </button>
+        </section>
+      </article>
+    </dialog>
+
+    <dialog class="dialog" id="account-dialog" aria-labelledby="account-title">
+      <article class="dialog__content">
+        <header class="dialog__header">
+          <h2 class="dialog__title" id="account-title">Ingresar</h2>
+          <button type="button" class="dialog__close" data-cerrar aria-label="Cerrar">✕</button>
+        </header>
+        <section class="dialog__body">
+
+          <section class="account__access" id="account-access">
+            <nav class="account__tabs" aria-label="Tipo de acceso">
+              <button type="button" class="account__tab account__tab--active"
+                data-modo="ingresar" aria-pressed="true">
+                Ingresar
+              </button>
+              <button type="button" class="account__tab"
+                data-modo="registrar" aria-pressed="false">
+                Crear cuenta
+              </button>
+            </nav>
+
+            <form class="account__form" id="account-form">
+              <section class="account__field" id="account-name-field" hidden>
+                <label for="account-name" class="account__label">Nombre</label>
+                <input
+                  type="text"
+                  id="account-name"
+                  class="account__input"
+                  placeholder="Tu nombre"
+                  maxlength="40"
+                  autocomplete="name"
+                >
+              </section>
+
+              <section class="account__field">
+                <label for="account-email" class="account__label">Correo electrónico</label>
+                <input
+                  type="email"
+                  id="account-email"
+                  class="account__input"
+                  placeholder="tucorreo@ejemplo.com"
+                  autocomplete="email"
+                  required
+                >
+              </section>
+
+              <section class="account__field">
+                <label for="account-password" class="account__label">Contraseña</label>
+                <input
+                  type="password"
+                  id="account-password"
+                  class="account__input"
+                  placeholder="Mínimo 6 caracteres"
+                  minlength="6"
+                  autocomplete="current-password"
+                  required
+                >
+              </section>
+
+              <p class="account__message" id="account-message" role="alert" hidden></p>
+
+              <button type="submit" class="dialog__action" id="account-submit">
+                Ingresar
+              </button>
+
+              <p class="dialog__note">
+                Tu cuenta se guarda solamente en este navegador (localStorage).
+                No uses una contraseña que utilices en otros sitios.
+              </p>
+            </form>
+          </section>
+
+          <section class="account__profile" id="account-profile" hidden>
+            <b class="account__avatar" id="account-avatar" aria-hidden="true">?</b>
+            <h3 class="account__name" id="account-profile-name">Usuario</h3>
+            <p class="dialog__text" id="account-profile-email"></p>
+            <button type="button" class="account__logout" id="logout-button">
+              Cerrar sesión
+            </button>
+          </section>
+
         </section>
       </article>
     </dialog>

@@ -190,9 +190,13 @@ function mostrarReportesCercanos(latlng) {
         const fecha = document.createElement("small");
         fecha.className = "main__report-date";
 
-        fecha.textContent = reporte.createdAt
+        const textoFecha = reporte.createdAt
             ? new Date(reporte.createdAt).toLocaleString("es-BO")
             : "Fecha no disponible";
+
+        fecha.textContent = reporte.author
+            ? "Por " + reporte.author + " · " + textoFecha
+            : textoFecha;
 
         const eliminar = document.createElement("button");
         eliminar.type = "button";
@@ -552,6 +556,7 @@ communityForm.addEventListener("submit", function (evento) {
         description: descripcion,
         lat: puntoSeleccionado.lat,
         lng: puntoSeleccionado.lng,
+        author: sesion ? sesion.name : "",
         createdAt: new Date().toISOString()
     };
 
@@ -727,6 +732,7 @@ const listasCiudades = [
 
 const dialogoGuardados = document.getElementById("saved-dialog");
 const dialogoAportar = document.getElementById("contribute-dialog");
+const dialogoCuenta = document.getElementById("account-dialog");
 const listaGuardados = document.getElementById("saved-list");
 const guardadosVacio = document.getElementById("saved-empty");
 const botonGuardar = document.getElementById("save-location");
@@ -997,7 +1003,9 @@ function abrirDialogo(dialogo, accion) {
         dialogo.showModal();
     }
 
-    marcarActivo(accion);
+    if (accion) {
+        marcarActivo(accion);
+    }
 }
 
 
@@ -1025,6 +1033,11 @@ function ejecutarAccion(accion) {
             abrirDialogo(dialogoAportar, "aportar");
             break;
 
+        case "cuenta":
+            prepararDialogoCuenta();
+            abrirDialogo(dialogoCuenta);
+            break;
+
         case "mi-ubicacion":
             seccionMapa.scrollIntoView({ behavior: "smooth", block: "start" });
             document.getElementById("location-button").click();
@@ -1048,7 +1061,7 @@ botonCiudad.addEventListener("click", function () {
 botonGuardar.addEventListener("click", alternarGuardado);
 
 
-[dialogoGuardados, dialogoAportar].forEach(function (dialogo) {
+[dialogoGuardados, dialogoAportar, dialogoCuenta].forEach(function (dialogo) {
     dialogo.addEventListener("click", function (evento) {
         if (evento.target === dialogo || evento.target.closest("[data-cerrar]")) {
             dialogo.close();
@@ -1088,11 +1101,300 @@ document.addEventListener("keydown", function (evento) {
 });
 
 
+/* ---------- Cuenta: registro e inicio de sesión (localStorage) ---------- */
+
+const botonCuenta = document.getElementById("account-button");
+const etiquetaCuentaMovil = document.getElementById("mobile-account-label");
+const tituloCuenta = document.getElementById("account-title");
+const seccionAcceso = document.getElementById("account-access");
+const seccionPerfil = document.getElementById("account-profile");
+const formularioCuenta = document.getElementById("account-form");
+const campoNombre = document.getElementById("account-name-field");
+const entradaNombre = document.getElementById("account-name");
+const entradaCorreo = document.getElementById("account-email");
+const entradaClave = document.getElementById("account-password");
+const mensajeCuenta = document.getElementById("account-message");
+const botonEnviarCuenta = document.getElementById("account-submit");
+const pestanasCuenta = document.querySelectorAll(".account__tab");
+const avatarPerfil = document.getElementById("account-avatar");
+const nombrePerfil = document.getElementById("account-profile-name");
+const correoPerfil = document.getElementById("account-profile-email");
+
+
+function cargarUsuarios() {
+    try {
+        const datos = JSON.parse(localStorage.getItem("trama-usuarios"));
+
+        if (!Array.isArray(datos)) {
+            return [];
+        }
+
+        return datos.filter(function (usuario) {
+            return (
+                usuario &&
+                typeof usuario.email === "string" &&
+                typeof usuario.name === "string" &&
+                typeof usuario.hash === "string" &&
+                typeof usuario.salt === "string"
+            );
+        });
+
+    } catch (error) {
+        return [];
+    }
+}
+
+
+function cargarSesion() {
+    try {
+        const id = localStorage.getItem("trama-sesion");
+
+        return usuarios.find(function (usuario) {
+            return String(usuario.id) === id;
+        }) || null;
+
+    } catch (error) {
+        return null;
+    }
+}
+
+
+let usuarios = cargarUsuarios();
+let sesion = cargarSesion();
+let modoCuenta = "ingresar";
+
+
+function generarSal() {
+    const bytes = new Uint8Array(8);
+    crypto.getRandomValues(bytes);
+
+    return Array.from(bytes).map(function (byte) {
+        return byte.toString(16).padStart(2, "0");
+    }).join("");
+}
+
+
+async function cifrarClave(clave, sal) {
+    const texto = sal + clave;
+
+    if (window.crypto && crypto.subtle) {
+        const datos = new TextEncoder().encode(texto);
+        const resumen = await crypto.subtle.digest("SHA-256", datos);
+
+        return Array.from(new Uint8Array(resumen)).map(function (byte) {
+            return byte.toString(16).padStart(2, "0");
+        }).join("");
+    }
+
+    /* Respaldo para páginas abiertas sin contexto seguro. */
+    let valor = 5381;
+
+    for (const caracter of texto) {
+        valor = ((valor << 5) + valor + caracter.charCodeAt(0)) | 0;
+    }
+
+    return "simple-" + valor;
+}
+
+
+function obtenerIniciales(nombre) {
+    return nombre
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(function (palabra) {
+            return palabra.charAt(0).toUpperCase();
+        })
+        .join("") || "?";
+}
+
+
+function mostrarMensajeCuenta(texto) {
+    mensajeCuenta.textContent = texto;
+    mensajeCuenta.hidden = !texto;
+}
+
+
+function cambiarModoCuenta(modo) {
+    modoCuenta = modo;
+
+    const registrando = modo === "registrar";
+
+    pestanasCuenta.forEach(function (pestana) {
+        const activa = pestana.dataset.modo === modo;
+
+        pestana.classList.toggle("account__tab--active", activa);
+        pestana.setAttribute("aria-pressed", String(activa));
+    });
+
+    campoNombre.hidden = !registrando;
+    entradaNombre.required = registrando;
+
+    entradaClave.autocomplete = registrando ? "new-password" : "current-password";
+
+    botonEnviarCuenta.textContent = registrando ? "Crear cuenta" : "Ingresar";
+    tituloCuenta.textContent = registrando ? "Crear cuenta" : "Ingresar";
+
+    mostrarMensajeCuenta("");
+}
+
+
+function actualizarCuenta() {
+    const conSesion = sesion !== null;
+
+    seccionAcceso.hidden = conSesion;
+    seccionPerfil.hidden = !conSesion;
+
+    botonCuenta.classList.toggle("header__account--user", conSesion);
+
+    if (conSesion) {
+        const iniciales = obtenerIniciales(sesion.name);
+
+        botonCuenta.textContent = iniciales;
+        botonCuenta.setAttribute("aria-label", "Mi cuenta: " + sesion.name);
+
+        etiquetaCuentaMovil.textContent = "☺ Mi cuenta (" + sesion.name + ")";
+
+        avatarPerfil.textContent = iniciales;
+        nombrePerfil.textContent = sesion.name;
+        correoPerfil.textContent = sesion.email;
+
+        tituloCuenta.textContent = "Mi cuenta";
+
+    } else {
+        botonCuenta.textContent = "Ingresar";
+        botonCuenta.setAttribute("aria-label", "Ingresar o crear una cuenta");
+
+        etiquetaCuentaMovil.textContent = "☺ Ingresar o crear cuenta";
+
+        cambiarModoCuenta(modoCuenta);
+    }
+}
+
+
+function prepararDialogoCuenta() {
+    formularioCuenta.reset();
+    mostrarMensajeCuenta("");
+    actualizarCuenta();
+}
+
+
+function iniciarSesion(usuario) {
+    sesion = usuario;
+
+    try {
+        localStorage.setItem("trama-sesion", String(usuario.id));
+    } catch (error) {
+        cambiarEstado("No se pudo recordar la sesión en este navegador.");
+    }
+
+    actualizarCuenta();
+    formularioCuenta.reset();
+    dialogoCuenta.close();
+
+    cambiarEstado("Sesión iniciada como " + usuario.name + ".");
+}
+
+
+function cerrarSesion() {
+    sesion = null;
+
+    try {
+        localStorage.removeItem("trama-sesion");
+    } catch (error) {
+        /* La sesión ya se cerró en pantalla. */
+    }
+
+    cambiarModoCuenta("ingresar");
+    actualizarCuenta();
+    dialogoCuenta.close();
+
+    cambiarEstado("Sesión cerrada.");
+}
+
+
+pestanasCuenta.forEach(function (pestana) {
+    pestana.addEventListener("click", function () {
+        cambiarModoCuenta(pestana.dataset.modo);
+    });
+});
+
+
+formularioCuenta.addEventListener("submit", async function (evento) {
+    evento.preventDefault();
+
+    const correo = entradaCorreo.value.trim().toLowerCase();
+    const clave = entradaClave.value;
+
+    if (!correo || clave.length < 6) {
+        mostrarMensajeCuenta("Escribe un correo y una contraseña de al menos 6 caracteres.");
+        return;
+    }
+
+    if (modoCuenta === "registrar") {
+        const nombre = entradaNombre.value.trim();
+
+        if (!nombre) {
+            mostrarMensajeCuenta("Escribe tu nombre.");
+            return;
+        }
+
+        const existe = usuarios.some(function (usuario) {
+            return usuario.email === correo;
+        });
+
+        if (existe) {
+            mostrarMensajeCuenta("Ya existe una cuenta con ese correo. Prueba a ingresar.");
+            return;
+        }
+
+        const sal = generarSal();
+
+        const nuevoUsuario = {
+            id: Date.now(),
+            name: nombre,
+            email: correo,
+            salt: sal,
+            hash: await cifrarClave(clave, sal),
+            createdAt: new Date().toISOString()
+        };
+
+        usuarios.push(nuevoUsuario);
+
+        try {
+            localStorage.setItem("trama-usuarios", JSON.stringify(usuarios));
+        } catch (error) {
+            usuarios.pop();
+            mostrarMensajeCuenta("No se pudo guardar la cuenta en este navegador.");
+            return;
+        }
+
+        iniciarSesion(nuevoUsuario);
+        return;
+    }
+
+    const usuario = usuarios.find(function (item) {
+        return item.email === correo;
+    });
+
+    if (!usuario || await cifrarClave(clave, usuario.salt) !== usuario.hash) {
+        mostrarMensajeCuenta("Correo o contraseña incorrectos.");
+        return;
+    }
+
+    iniciarSesion(usuario);
+});
+
+
+document.getElementById("logout-button").addEventListener("click", cerrarSesion);
+
+
 etiquetaCiudad.textContent = ciudadActual.nombre + ", Bolivia";
 
 dibujarCiudades();
 dibujarGuardados();
 actualizarContadorGuardados();
+actualizarCuenta();
 actualizarCapas();
 
 window.addEventListener("resize", function () {
